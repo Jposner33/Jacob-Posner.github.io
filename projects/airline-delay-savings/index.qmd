@@ -1,0 +1,53 @@
+---
+title: "Turning Delay Predictions into Dollars"
+description: "Which Big 4 airline saves the most by predicting controllable flight delays, counting the cost of acting and of false alarms."
+date: "2026-12-03"
+image: featured.png
+lightbox: auto
+categories:
+  - Python
+  - Machine Learning
+  - Time Series
+  - Business Analytics
+---
+
+**Team:** Jacob Posner, Isha Singh, Saikumar Raghunatha, Luis Lomelin, and Lucia Vargas
+
+[Read the blog post](https://medium.com/@jposner_71503/which-big-4-airline-saves-the-most-from-predicting-delays-6c6dc46bede9){.btn .btn-primary target="_blank"}
+[View the code on GitHub](https://github.com/Jposner33/Advanced-ML-382N-Final-Project){.btn .btn-outline-primary target="_blank"}
+[Try the savings calculator](https://codepen.io/Jacob-L-Posner/pen/vEmvgvY){.btn .btn-outline-primary target="_blank"}
+
+## Overview
+
+Most flight-delay research stops at accuracy: can a model tell which flights will be late? For an airline, that isn't the real question. Acting on a prediction, by calling a reserve crew or swapping in a spare plane, costs money, and a false alarm costs just as much as a correct call.
+
+This project, completed for Advanced Machine Learning in the UT Austin MSBA program, asks which of the Big 4 U.S. airlines (American, Delta, United, and Southwest) would save the most by predicting controllable delays before departure, and what a prediction needs to know to pay off. Controllable delays are the ones an airline can act on: crew, maintenance, and late-arriving aircraft, not weather or air traffic control.
+
+## Approach
+
+- **Data:** about 4.1 million 2023 flights, joined with daily weather at both airports and each airline's own cost filings with the U.S. Department of Transportation, which give a cost per minute of delay for each airline.
+- **Forecasting:** compared seasonal baselines, SARIMAX, and LightGBM for forecasting each airline's daily delay cost a week ahead, the horizon for planning reserve crews and spare aircraft.
+- **Flight-level models:** compared logistic regression, a random forest, gradient boosting, a per-airline mixture of experts, and a neural network for predicting whether each flight will have 15 or more minutes of controllable delay. Models were judged by PR-AUC, because only about 11% of test flights were delayed.
+- **No look-ahead:** every choice was made on January–September data, and October–December was tested once. Splits follow the calendar rather than being random, because flights on the same day share weather and aircraft.
+- **From predictions to dollars:** simulated a policy that acts when a flight's predicted chance of delay passes a cutoff. Each action is assumed to prevent 25% of the delay and cost $1,000, and the savings count both aircraft costs and missed passenger connections.
+
+## Key Findings
+
+- **The strongest signal is a plane that is already late.** When an aircraft's earlier flights that day ran 31–60 minutes late, 47–74% of its next flights had a controllable delay, against 8–13% for a plane's first flight of the day.
+
+![Controllable late rate by how late the same plane was earlier that day, January–September 2023](knock-on.png){fig-alt="Line chart of controllable late rate for American, Delta, United and Southwest by the plane's worst delay earlier that day, rising from about 10% for first flights to between 67% and 88% when the plane was more than an hour late"}
+
+- **American would save the most:** about $5.3 million in October–December, or roughly $21 million a year, ahead of Southwest, United, and Delta. Its lead held in 99.95% of 2,000 bootstrap resamples of the test days.
+- **It's about what delays cost, not how often they happen.** Southwest has controllable delays about as often as American, but American's last nearly twice as long (85 versus 45 minutes) and each minute costs more.
+
+![How often each airline's flights have controllable delay, how long the delays last, and what each minute costs, 2023](often-long-costly.png){fig-alt="Three bar charts comparing the four airlines on how often flights have controllable delay, average delay length in minutes, and cost per minute"}
+
+![October–December savings by airline: aircraft cost, missed connections, and the cost of acting (left), and net savings per flight operated (right)](savings.png){fig-alt="Left: stacked bars of savings from aircraft costs and missed connections above zero and action costs below zero for each airline. Right: net savings per flight, highest for American at about 23 dollars"}
+
+- **A simple rule matched the machine learning model.** Acting whenever the plane was already 45–60+ minutes late saved $13.63 million across the four airlines, against $13.62 million for gradient boosting. Acting on every flight would have lost over $800 million.
+
+![Net savings by intervention policy, October–December ($ millions)](policies.png){fig-alt="Table of net savings by policy and airline: the close-to-departure model saves 13.62 million in total and the simple rule 13.63 million, while acting on every flight loses 839 million"}
+
+- **Simpler often won.** In forecasting, a four-week average of the same weekday had the lowest error on the test months, beating SARIMAX and LightGBM.
+
+The takeaway: knowing what information matters, and when it becomes available, was worth more than a more complex model. The [blog post](https://medium.com/@jposner_71503/which-big-4-airline-saves-the-most-from-predicting-delays-6c6dc46bede9){target="_blank"} covers the full analysis, assumptions, and limitations.
