@@ -10,9 +10,9 @@ resources:
 
 ::: {.entry}
 [[The University of Texas at Austin, McCombs School of Business - Austin, TX]{.entry-org} [May 2027]{.entry-meta}]{.entry-head}
-[Master of Science in Business Analytics, GPA: 3.85 / 4]{.entry-role}
+[Master of Science in Business Analytics & AI, GPA: 3.85 / 4]{.entry-role}
 
-- Relevant Coursework: Advanced Machine Learning, Optimization, Information Management, Unstructured Data, Data Science
+- Relevant Coursework: Advanced Machine Learning, Optimization, Information Management, Financial Management, Unstructured Data, Data Science
 - Student Ambassador for prospective and admitted students
 :::
 
@@ -22,15 +22,14 @@ resources:
 
 - Honors: Cum Laude, Dean's List, and MIAC All-Academic (2023 - 2025)
 - Relevant Coursework: Bayesian Statistics, Causal Inference, Statistical Theory
-- Varsity Baseball Team (2021 - 2025): Pitcher and team leader, committing 20-25 hours/week year-round while balancing athletics and a full academic course load with consistent success
+- Varsity Baseball Team (2021 - 2025): Pitcher and team leader, committing 20-25 hours/week year-round
 :::
 
 ## Technical Skills
 
 ::: {.entry}
-- **Technology:** Snowflake, Git, GitHub
-- **Programming Languages:** R, Python, SQL
-- **Office Suite:** Excel, Google Office Suite
+- **Programming & Tools:** R, Python, SQL, Snowflake, Git, GitHub, R Shiny, Streamlit, Excel, Google Office Suite
+- **Methods:** Causal Inference, Machine Learning, Time-Series Forecasting, Bayesian Statistics, LLM Agents, RAG
 :::
 
 ## Experience
@@ -39,8 +38,8 @@ resources:
 [[Basal Strength · Austin, TX]{.entry-org} [Sept 2026 – Present]{.entry-meta}]{.entry-head}
 [Business Analytics Intern]{.entry-role}
 
-- Building an internal R-based analytics pipeline to automate collection, storage, and analysis of performance-testing and body-composition data for a strength-training startup
-- Developing an internal R Shiny dashboard to give leadership self-service visibility into client and rep-level performance metrics
+- Building an internal R pipeline and Shiny dashboard that pull force-plate and dynamometer results from a vendor API, validate each value, and give leadership self-service visibility into client and rep-level performance
+- Built a streamlined process to pull, clean, and format client testing data into client-ready reports, saving days of manual work per client
 :::
 
 ::: {.entry}
@@ -60,3 +59,25 @@ resources:
 - Spearheaded outreach to property managers by identifying AR trends and collection gaps, driving consistent improvement in monthly recovery rates
 - Created Excel reports to inform business strategy and meet collection goals
 :::
+
+## Academic Projects
+
+::: {.entry}
+[[[Turning Delay Predictions into Dollars](projects/airline-delay-savings/index.qmd)]{.entry-org} [December 2026]{.entry-meta}]{.entry-head}
+
+- Modeled controllable delays on 4.1M U.S. flights with weather and DOT cost data (gradient boosting, neural nets), then priced an intervention policy; found ~$21M/year in savings for American, the most of four major airlines
+:::
+
+::: {.entry}
+[[[Tonight, Sorted: Agentic AI Recommender](projects/tonight-sorted/index.qmd)]{.entry-org} [October 2026]{.entry-meta}]{.entry-head}
+
+- Built a multi-agent LLM app in Python and Streamlit that turns plain-English plans into ranked nearby venues, combining embeddings, RAG over venue websites, and Google Places, Google Routes, and Ticketmaster APIs
+:::
+
+::: {.entry}
+[[[The Reality of Home Field Advantage](projects/home-field-advantage/index.qmd)]{.entry-org} [February 2025]{.entry-meta}]{.entry-head}
+
+- Applied exact matching on precision variables and E-value sensitivity analysis to estimate the causal effect of home-field advantage across all 30 MLB teams, finding a statistically significant win-rate boost for roughly half the league
+:::
+
+[See all projects →](projects.qmd)
